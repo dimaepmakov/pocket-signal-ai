@@ -1,54 +1,246 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Pocket Signal AI</title><script src="https://telegram.org/js/telegram-web-app.js"></script>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pocket Signal AI</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#090d16;--panel:#121a29;--muted:#91a0b7;--line:#253149;--green:#32d49a;--red:#ff667a;--blue:#77a9ff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#eef3fb;font:15px system-ui,-apple-system,sans-serif}
-main{max-width:760px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
-h1{font-size:21px;margin:0}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#eef3fb;font:15px system-ui,-apple-system,sans-serif}
+main{max-width:760px;margin:auto;padding:18px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:21px;margin:0}
+.sub{color:var(--muted);font-size:12px;margin-top:4px}
 .pill{border:1px solid var(--line);border-radius:99px;padding:7px 10px;color:var(--green);font-size:11px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
 .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.value{font-size:25px;font-weight:750;margin-top:6px}.green{color:var(--green)}.red{color:var(--red)}.muted{color:var(--muted)}
+.value{font-size:25px;font-weight:750;margin-top:6px}
+.green{color:var(--green)}
+.red{color:var(--red)}
+.muted{color:var(--muted)}
 .controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
 select,button{width:100%;padding:12px;border-radius:11px;border:1px solid var(--line);background:#0d1421;color:#eef3fb;font-size:14px}
 button{background:#315eea;border:0;font-weight:700;cursor:pointer;margin-top:4px}
-.signal{font-size:30px;font-weight:800;margin:8px 0}.meter{height:7px;background:#26334a;border-radius:9px;overflow:hidden;margin:10px 0}.meter span{display:block;height:100%;background:var(--blue)}
-li{margin:7px 0;color:#c5d0e0}.row{display:flex;justify-content:space-between;gap:12px}.small{font-size:12px;color:var(--muted)}
-table{width:100%;border-collapse:collapse;font-size:12px}td{padding:10px 4px;border-bottom:1px solid var(--line)}
+.signal{font-size:30px;font-weight:800;margin:8px 0}
+.meter{height:7px;background:#26334a;border-radius:9px;overflow:hidden;margin:10px 0}
+.meter span{display:block;height:100%;background:var(--blue)}
+li{margin:7px 0;color:#c5d0e0}
+.row{display:flex;justify-content:space-between;gap:12px}
+.small{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td{padding:10px 4px;border-bottom:1px solid var(--line)}
 .notice{background:#201c12;border:1px solid #66512a;color:#e8c77d;padding:11px;border-radius:12px;font-size:12px;line-height:1.45;margin:12px 0}
 @media(min-width:600px){main{padding:28px}.grid{grid-template-columns:repeat(4,1fr)}}
-</style></head>
-<body><main>
-<div class="top"><div><h1>◈ POCKET SIGNAL AI</h1><div class="sub">MARKET INTELLIGENCE · MVP 1.0</div></div><div class="pill">PAPER MODE</div></div>
-<div class="notice">Исследовательский режим. Оценка модели не является вероятностью выигрыша. Автоматическая торговля отключена. OTC анализируется только по отдельному OTC-потоку.</div>
+</style>
+</head>
+<body>
+<main>
+
+<div class="top">
+<div>
+<h1>◈ POCKET SIGNAL AI</h1>
+<div class="sub">MARKET INTELLIGENCE · MVP 1.0</div>
+</div>
+<div class="pill">PAPER MODE</div>
+</div>
+
+<div class="notice">
+Исследовательский режим. Оценка модели не является вероятностью выигрыша. Автоматическая торговля отключена. OTC анализируется только по отдельному OTC-потоку.
+</div>
+
 <div class="grid">
- <div class="card"><div class="label">Signals stored</div><div class="value" id="total">—</div></div>
- <div class="card"><div class="label">Settled trades</div><div class="value" id="settled">—</div></div>
- <div class="card"><div class="label">Observed win rate</div><div class="value" id="wr">—</div></div>
- <div class="card"><div class="label">Data status</div><div class="value" style="font-size:17px" id="feed">CHECK</div></div>
+<div class="card"><div class="label">Signals stored</div><div class="value" id="total">—</div></div>
+<div class="card"><div class="label">Settled trades</div><div class="value" id="settled">—</div></div>
+<div class="card"><div class="label">Observed win rate</div><div class="value" id="wr">—</div></div>
+<div class="card"><div class="label">Data status</div><div class="value" style="font-size:17px" id="feed">CHECK</div></div>
 </div>
+
 <div class="card">
- <div class="row"><div><div class="label">Signal scanner</div><div class="sub">Multi-factor technical analysis</div></div><div class="pill">CALL / PUT / WAIT</div></div>
- <div class="controls">
-  <select id="market"><option value="forex">Forex</option><option value="otc">OTC (separate feed)</option></select>
-  <select id="symbol"><option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>AUDUSD</option><option>USDCAD</option><option>EURJPY</option></select>
-  <select id="tf"><option>1m</option><option>3m</option><option>5m</option></select>
-  <select id="expiry"><option value="1">Expiry: 1 min</option><option value="3">Expiry: 3 min</option><option value="5">Expiry: 5 min</option></select>
- </div>
- <button onclick="scan()">ANALYZE MARKET</button>
- <div id="result" style="margin-top:16px"><div class="muted">Выберите рынок и запустите анализ. Для результата нужно минимум 60 свечей.</div></div>
+<div class="row">
+<div>
+<div class="label">Signal scanner</div>
+<div class="sub">Multi-factor technical analysis</div>
 </div>
-<div class="card"><div class="row"><div><div class="label">Recent signals</div><div class="sub">Stored model decisions</div></div><button style="width:auto;padding:8px 12px" onclick="loadAll()">Refresh</button></div>
- <div id="history" class="muted" style="margin-top:10px">Loading…</div></div>
-<div class="small">Signal score = heuristic agreement score, not calibrated probability. No trade is a valid model output.</div>
+<div class="pill">CALL / PUT / WAIT</div>
+</div>
+
+<div class="controls">
+<select id="market">
+<option value="forex">Forex</option>
+<option value="otc">OTC (separate feed)</option>
+</select>
+
+<select id="symbol">
+<option>EURUSD</option>
+<option>GBPUSD</option>
+<option>USDJPY</option>
+<option>AUDUSD</option>
+<option>USDCAD</option>
+<option>EURJPY</option>
+</select>
+
+<select id="tf">
+<option>1m</option>
+<option>3m</option>
+<option>5m</option>
+</select>
+
+<select id="expiry">
+<option value="1">Expiry: 1 min</option>
+<option value="3">Expiry: 3 min</option>
+<option value="5">Expiry: 5 min</option>
+</select>
+</div>
+
+<button onclick="scan()">ANALYZE MARKET</button>
+
+<div id="result" style="margin-top:16px">
+<div class="muted">Выберите рынок и запустите анализ. Для результата нужно минимум 60 свечей.</div>
+</div>
+</div>
+
+<div class="card">
+<div class="row">
+<div>
+<div class="label">Recent signals</div>
+<div class="sub">Stored model decisions</div>
+</div>
+<button style="width:auto;padding:8px 12px" onclick="loadAll()">Refresh</button>
+</div>
+<div id="history" class="muted" style="margin-top:10px">Loading…</div>
+</div>
+
+<div class="small">
+Signal score = heuristic agreement score, not calibrated probability. No trade is a valid model output.
+</div>
+
 </main>
+
 <script>
-const tg=window.Telegram?.WebApp;if(tg){tg.ready();tg.expand()}
-async function get(url){let r=await fetch(url);return r.json()}
-async function loadAll(){try{let s=await get('/api/summary');document.getElementById('total').textContent=s.total_signals;document.getElementById('settled').textContent=s.settled;document.getElementById('wr').textContent=s.win_rate==null?'—':s.win_rate+'%';
-let rows=await get('/api/signals');document.getElementById('history').innerHTML=rows.length?'<table>'+rows.map(x=>`<tr><td>${x.symbol}<br><span class="muted">${x.market_type} · ${x.timeframe}</span></td><td class="${x.direction==='CALL'?'green':'red'}">${x.direction}</td><td>${x.score}/100</td><td>${x.expiry_minutes}m</td></tr>`).join('')+'</table>':'No signals recorded';document.getElementById('feed').textContent='API ONLINE'}catch(e){document.getElementById('feed').textContent='OFFLINE'}}
-async function scan(){let q=new URLSearchParams({market_type:market.value,symbol:symbol.value,timeframe:tf.value,expiry:expiry.value});let r=document.getElementById('result');r.innerHTML='<div class="muted">Analyzing candles…</div>';try{let x=await get('/api/analyze?'+q);let cls=x.direction==='CALL'?'green':x.direction==='PUT'?'red':'muted';r.innerHTML=`<div class="label">Model decision</div><div class="signal ${cls}">${x.direction}</div><div class="row"><span class="muted">Agreement score</span><b>${x.score}/100</b></div><div class="meter"><span style="width:${x.score}%"></span></div><div class="small">${x.symbol} · ${x.market_type.toUpperCase()} · ${x.timeframe} · ${x.expiry_minutes}m · ${x.candle_count} candles</div><ul>${x.reasons.map(a=>'<li>'+a+'</li>').join('')}</ul><div class="small">Score is not a win probability.</div>`;loadAll()}catch(e){r.innerHTML='<div class="red">Analysis request failed.</div>'}}
-const market=document.getElementById('market'),symbol=document.getElementById('symbol'),tf=document.getElementById('tf'),expiry=document.getElementById('expiry');
-loadAll();setInterval(loadAll,15000);
-</script></body></html>
+const tg=window.Telegram?.WebApp;
+if(tg){
+tg.ready();
+tg.expand();
+}
+
+async function get(url){
+let response=await fetch(url);
+if(!response.ok){
+throw new Error('HTTP '+response.status);
+}
+return response.json();
+}
+
+async function loadAll(){
+try{
+let s=await get('/api/summary');
+
+document.getElementById('total').textContent=s.total_signals??'—';
+document.getElementById('settled').textContent=s.settled??'—';
+document.getElementById('wr').textContent=s.win_rate==null?'—':s.win_rate+'%';
+
+let rows=await get('/api/signals');
+
+document.getElementById('history').innerHTML=
+rows.length
+?'<table>'+rows.map(x=>
+'<tr>'+
+'<td>'+x.symbol+'<br><span class="muted">'+x.market_type+' · '+x.timeframe+'</span></td>'+
+'<td class="'+(x.direction==='CALL'?'green':x.direction==='PUT'?'red':'muted')+'">'+x.direction+'</td>'+
+'<td>'+x.score+'/100</td>'+
+'<td>'+x.expiry_minutes+'m</td>'+
+'</tr>'
+).join('')+'</table>'
+:'No signals recorded';
+
+document.getElementById('feed').textContent='API ONLINE';
+
+}catch(e){
+document.getElementById('feed').textContent='OFFLINE';
+}
+}
+
+async function scan(){
+
+let market=document.getElementById('market');
+let symbol=document.getElementById('symbol');
+let tf=document.getElementById('tf');
+let expiry=document.getElementById('expiry');
+
+let q=new URLSearchParams({
+market_type:market.value,
+symbol:symbol.value,
+timeframe:tf.value,
+expiry:expiry.value
+});
+
+let r=document.getElementById('result');
+
+r.innerHTML='<div class="muted">Analyzing candles…</div>';
+
+try{
+
+let response=await fetch('/api/analyze?'+q);
+let x=await response.json();
+
+if(!response.ok){
+throw new Error(x.detail||('HTTP '+response.status));
+}
+
+let direction=x.direction||'NO TRADE';
+
+let score=Number.isFinite(Number(x.score))
+?Number(x.score):0;
+
+let reasons=Array.isArray(x.reasons)
+?x.reasons:[];
+
+let count=Number(x.candle_count)||0;
+
+let cls=direction==='CALL'
+?'green'
+:direction==='PUT'
+?'red'
+:'muted';
+
+let explanation=count===0
+?'Нет свечей для выбранного инструмента. Сначала нужно загрузить рыночные данные.'
+:direction==='NO TRADE'
+?'Данных недостаточно или условия модели не подтверждают вход.'
+:'Модель обнаружила направленный сигнал. Проверьте условия перед любым решением.';
+
+r.innerHTML=
+'<div class="label">Model decision</div>'+
+'<div class="signal '+cls+'">'+direction+'</div>'+
+'<div class="row"><span class="muted">Agreement score</span><b>'+score+'/100</b></div>'+
+'<div class="meter"><span style="width:'+Math.max(0,Math.min(100,score))+'%"></span></div>'+
+'<div class="small">'+
+(x.symbol||symbol.value)+' · '+
+(x.market_type||market.value).toUpperCase()+' · '+
+(x.timeframe||tf.value)+' · '+
+(x.expiry_minutes||expiry.value)+'m · '+
+count+' candles</div>'+
+'<p class="muted">'+explanation+'</p>'+
+'<ul>'+reasons.map(a=>'<li>'+String(a)+'</li>').join('')+'</ul>'+
+'<div class="small">Score is not a win probability. No trade is a valid result.</div>';
+
+loadAll();
+
+}catch(e){
+
+r.innerHTML=
+'<div class="red">Не удалось обработать ответ сервера: '+
+String(e.message||e)+'</div>';
+
+}
+}
+
+loadAll();
+setInterval(loadAll,15000);
+</script>
+
+</body>
+</html>
